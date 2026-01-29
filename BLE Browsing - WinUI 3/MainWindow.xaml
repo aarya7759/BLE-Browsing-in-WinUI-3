@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="BLE_Browsing___WinUI_3.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BLE_Browsing___WinUI_3"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="BLE Browsing - WinUI 3">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <StackPanel Orientation="Vertical" Padding="12" Spacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Start Browsing" Click="Browsing_Start" />
+            <Button Content="Stop Browsing" Click="Browsing_Stop" />
+        </StackPanel>
+
+        <TextBlock x:Name="StatusText" Text="Idle" Foreground="Gray" FontSize="14" TextWrapping="Wrap" />
+        <InfoBar x:Name="StatusBar" IsOpen="True" IsClosable="False" Severity="Informational" Title="BLE Idle" Message="App not scanning for BLE devices" />
+
+        <ListView
+            x:Name="DevicesList"
+            ItemsSource="{x:Bind Devices}"
+            SelectedItem="{x:Bind SelectedDevice, Mode=TwoWay}"
+            SelectionChanged="DevicesList_SelectionChanged" Visibility="Collapsed">
+
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:BLEDevice">
+                    <Grid Padding="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{x:Bind Address}" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{x:Bind Rssi}" FontSize="12"/>
+                        </StackPanel>
+
+                        <Button
+                            Grid.Column="1"
+                            Content="Connect"
+                            Margin="8,0,0,0"
+                            Visibility="Collapsed"
+                            Click="Connect_Click"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+
+
+    </StackPanel>
+</Window>

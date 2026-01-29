@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:ConnectionId='1'
+    x:Class="BLE_Browsing___WinUI_3.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BLE_Browsing___WinUI_3"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="BLE Browsing - WinUI 3">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <StackPanel Orientation="Vertical" Padding="12" Spacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button x:ConnectionId='11' Content="Start Browsing"                        />
+            <Button x:ConnectionId='12' Content="Stop Browsing"                       />
+        </StackPanel>
+
+        <TextBlock x:ConnectionId='2' x:Name="StatusText" Text="Idle" Foreground="Gray" FontSize="14" TextWrapping="Wrap" />
+        <InfoBar x:ConnectionId='3' x:Name="StatusBar" IsOpen="True" IsClosable="False" Severity="Informational" Title="BLE Idle" Message="App not scanning for BLE devices" />
+
+        <ListView x:ConnectionId='4'
+            x:Name="DevicesList"
+                                          
+                                                               
+                                                            Visibility="Collapsed">
+
+            <ListView.ItemTemplate>
+                <DataTemplate                             >
+                    <Grid x:ConnectionId='6' Padding="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock x:ConnectionId='8'                      FontWeight="SemiBold"/>
+                            <TextBlock x:ConnectionId='9'                         FontSize="12" Foreground="Gray"/>
+                            <TextBlock x:ConnectionId='10'                      FontSize="12"/>
+                        </StackPanel>
+
+                        <Button x:ConnectionId='7'
+                            Grid.Column="1"
+                            Content="Connect"
+                            Margin="8,0,0,0"
+                            Visibility="Collapsed"
+                                                 />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+
+
+    </StackPanel>
+</Window>
+
